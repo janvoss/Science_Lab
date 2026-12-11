@@ -1,0 +1,39 @@
+---
+title: |
+  Erstgutachten zur Bachelorarbeit\par
+  \Large \glqq Titel\grqq\par
+  des Herrn Vorname Nachname
+# author: "Dein Name"
+#date: 
+lang: de
+
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry:
+      - top=25mm
+      - bottom=25mm
+      - left=25mm
+      - right=25mm
+    toc: false
+    toc-depth: 3
+    number-sections: true  
+    pdf-engine: pdflatex
+#    mainfont: "Linux Libertine O"
+    include-in-header:
+      text: |
+        \usepackage{libertine}
+        \usepackage{microtype}
+        \usepackage{setspace}
+        \onehalfspacing
+#        \usepackage[ngerman]{babel}
+---
+
+{{< pagebreak >}} 
+
+# Einleitung
+
+Hier steht Text. Und hier eine Gleichung $Y=L^\alpha \times K$.
+
+{{< lipsum 2 >}}

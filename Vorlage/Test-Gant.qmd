@@ -1,0 +1,10 @@
+#set page(
+  paper: "a4",
+  flipped: true, // Querformat ist ideal für Gantt-Charts
+  margin: (x: 1.5cm, y: 1.5cm)
+)
+
+#set text(font: "Liberation Sans", size: 10pt, lang: "de")
+
+= Einleitung
+

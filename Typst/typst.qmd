@@ -1,0 +1,178 @@
+---
+title: "Titel des Aufsatzes"
+author:
+  - name: "Vorname Nachname"
+date: today
+
+# Institutionelle Angaben
+institution: "Musterhochschule"
+department: "Studiengang XYZ"
+course: "Einführung in die Raketenwissenschaft (SoSe 2026)"
+supervisor: "Prof. Dr. Musterfrau"
+student-id: "0012345"
+
+# R-Optionen:
+execute:
+  cache: true
+  echo: false
+  message: false
+  warning: false
+
+# Formatoptionen
+lang: de
+bibliography: referenzen.bib
+csl: apa.csl
+citeproc: true
+logo: false
+
+format:
+  aufsatz-typst:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    paper-size: a4
+    font: "Times New Roman"
+  docx:
+    toc: true
+    reference-doc: reference.docx
+
+# Abstract erscheint auf eigener Seite vor dem Inhaltsverzeichnis
+abstract: |
+  Hier steht eine kurze Zusammenfassung (Abstract) des Aufsatzes.
+  Der Abstract sollte den zentralen Inhalt, die Fragestellung und
+  die wichtigsten Ergebnisse des Aufsatzes in komprimierter Form
+  darstellen (ca. 150–200 Wörter).
+---
+
+
+
+
+
+
+
+
+
+
+
+# Einleitung
+
+Hier beginnt der Hauptteil des Aufsatzes. Die Einleitung führt in das Thema ein, benennt die Forschungsfrage und gibt einen Überblick über den Aufbau der Arbeit.
+
+Wissenschaftliche Texte zeichnen sich durch klare Argumentation und sorgfältige Quellenangaben aus [@musterautor2023]. Jede Behauptung sollte durch Belege oder logische Schlussfolgerungen gestützt werden.
+
+{{< pagebreak >}}
+
+# Theoretischer Hintergrund
+
+## Grundlegende Konzepte
+
+In diesem Abschnitt werden die theoretischen Grundlagen des Themas erläutert. Es empfiehlt sich, einschlägige Fachliteratur zu zitieren und die verwendeten Begriffe klar zu definieren.
+
+@fig-bild1 zeigt ein Bild.
+
+![Hier steht die Beschriftung des Bilds](bild.png){#fig-bild1 width=25%}
+
+## Stand der Forschung
+
+Der aktuelle Forschungsstand zeigt, dass die hier untersuchte Fragestellung von verschiedenen Perspektiven betrachtet werden kann [@weitererautorin2021].
+
+{{< pagebreak >}}
+
+# Methodik
+
+Dieser Abschnitt beschreibt das methodische Vorgehen. Bei empirischen Arbeiten gehören hierher: Forschungsdesign, Stichprobe, Erhebungsmethoden und Auswertungsverfahren.
+
+## Forschungsdesign
+
+Das gewählte Forschungsdesign wird hier begründet und erläutert.
+
+## Datenerhebung
+
+Die Methoden der Datenerhebung werden detailliert beschrieben.
+
+{{< pagebreak >}}
+
+# Ergebnisse
+
+```{r}
+# include: false
+source("analyse.r")
+```
+
+
+
+In diesem Abschnitt werden die Ergebnisse der Untersuchung dargestellt. Tabellen und Abbildungen können den Text ergänzen und komplexe Sachverhalte veranschaulichen.
+
+## Deskriptive Analyse
+
+Die Verteilung der AV in @tbl-deskriptiv zeigt, dass ...
+
+
+```{r}
+#| echo: false
+#| label: tbl-deskriptiv
+#| tbl-cap: "Die Verteilung der AV"
+tt(desk1, digits = 2)
+```
+
+
+Die Verteilung der AV ist in @fig-mtcars1 visualisiert.
+
+```{r}
+#| echo: false
+#| message: false
+#| label: fig-mtcars1
+#| out-width: 50%
+#| fig-cap: "Die Verteilung der abhängigen Variable zeigt ..."
+library(ggpubr)
+ggdensity(mariokart, x = "total_pr")
+```
+
+## Hypothese 1
+
+Laut Hypothese 1 gilt $\beta_1 > 0$ ...
+
+Mit den R-Paket `tinytable` kann man schöne Tabellen erstellen,
+s. @tbl-hyp1.
+
+```{r}
+#| label: tbl-hyp1
+#| tbl-cap: "Modellparameter für Modell 1"
+
+parameters(lm_hyp1) |>  tt() |> 
+  format_tt(digits = 2, num_fmt = "decimal")
+```
+
+Die Modellparameter sind in @fig-hyp1 dargestellt.
+
+
+```{r}
+#| label: fig-hyp1
+#| fig-cap: "95%-Kondideinzintervalle für die Parameter aus Modell 1"
+
+lm_hyp1 |> parameters() |> plot()
+```
+
+
+
+
+{{< pagebreak >}}
+
+{{< include 05-diskussion.qmd >}}
+
+
+# Literaturverzeichnis {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< pagebreak >}}
+
+# Anhang A: R-Syntax {.unnumbered}
+
+
+Die R-Syntax ist im Ordner `R` abgelegt.
+
+#  Anhang B: Daten  {.unnumbered}
+
+Die Rohdaten zur Studie ist im Ordner `data` abgelegt.

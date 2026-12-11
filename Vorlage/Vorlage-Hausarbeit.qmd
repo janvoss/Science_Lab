@@ -1,0 +1,169 @@
+---
+#title: "Mein toller Titel"
+# subtitle: "Science Lab"
+# author: "Max Mustermann (Matrikelnummer: 1234567)"
+# date: today
+lang: de
+link-citations: true
+bibliography: Science-Lab.bib
+csl: dresden.csl
+reference-section-title: "Literaturverzeichnis"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2.5cm
+      y: 3cm
+    fontsize: 11pt
+    section-numbering: "1.1.1"
+    toc: false        # Wichtig: Manuell steuern, damit es an der richtigen Stelle steht
+    lof: false        # Ebenfalls manuell steuern
+include-before-body:
+      - text: |
+          // Basis-Einstellungen für Überschriften
+          #show heading: set block(above: 1.5em, below: 0.8em)
+          #show heading.where(level: 1): set block(above: 3em, below: 1.5em)
+          #set par(leading: 1em, justify: true) // 1em entspricht setspace onehalfspacing
+           #set bibliography(title: "Literaturverzeichnis") //
+          // 1. DECKBLATT (Seite 1 - Komplette Paginierung aus)
+          #set page(
+            margin: (top: 3cm, bottom: 3cm, left: 3cm, right: 3cm),
+            header: none,
+            footer: none,
+            numbering: none
+          )
+          
+          // Universität / Lehrstuhl
+          #align(center)[
+            #text(size: 14pt, weight: "bold")[Hochschule für Wirtschaft und Umwelt Nürtingen-Geislingen] \
+            #text(size: 12pt)[Studiengang Zukunftsökonomie \ Science Lab]
+          ]
+          
+          #v(3cm)
+          
+          // Titel und Typ der Arbeit
+          #align(center)[
+            #text(size: 12pt, tracking: 1.5pt)[SEMINARARBEIT] \
+            #v(0.5cm)
+            #text(size: 22pt, weight: "bold")[Mein toller Titel] \
+            #v(0.2cm)
+            #text(size: 14pt, style: "italic")[Hier steht der optionale Untertitel]
+          ]
+          
+          #v(1cm)
+          #align(center)[
+            #image("logo.png", width: 40%)
+          ]
+          #v(2cm)
+          
+          // Metadaten / Einreicher-Infos
+          #align(bottom)[
+            #grid(
+              columns: (auto, 1fr),
+              row-gutter: 0.8em,
+              column-gutter: 1.5em,
+              [*Vorgelegt von:*], [Max Mustermann],
+              [*Matrikelnummer:*], [1234567],
+              [*Studiengang:*], [Zukunftsökonomie (B.Sc.)],
+              [*E-Mail:*], [max.mustermann\@stud.uni.de],
+              [*Betreuer:*], [Prof. Dr. Jan S. Voßwinkel],
+              [*Abgabedatum:*], [23. Dezember 2026]
+            )
+          ]
+          
+          #pagebreak()
+          
+          // 2. VORSPANN / INHALTSVERZEICHNIS (Landet auf Seite 2 -> Zeigt "II")
+          #set page(
+            margin: (top: 3cm, bottom: 3cm, left: 2.5cm, right: 2.5cm),
+            numbering: "I",
+            footer: context {
+              align(center)[#counter(page).display("I")]
+            }
+          )
+          
+          #outline(title: "Gliederung", indent: 1.5em)
+          #pagebreak()
+          #outline(title: "Abbildungsverzeichnis", target: figure)
+
+
+          
+          #pagebreak()  
+---
+
+```{=html}
+<!-- Dies unter dem Eintrag zur Gliederung (outline) in der yaml einfügen für Abbildungsverzeichnis oder streichen, falls nicht gewünscht
+          #outline(title: "Abbildungsverzeichnis", target: figure)  -->
+```
+
+```{=typst}
+
+// greift auf Plugin zum Zählen der Zeichen zurück
+
+#import "@preview/wordometer:0.1.6": word-count, total-words, total-characters
+
+#show: word-count
+```
+```{=typst}
+#counter(page).update(1)
+#set page(
+  margin: (x: 2.5cm, y: 3cm),
+  numbering: "1",
+  footer: context {
+    let i = counter(page).get().first()
+    align(center)[#i]
+  }
+)
+```
+# Einleitung
+
+
+{{< lipsum 4 >}}
+
+# Hauptteil
+
+## Erster Schritt
+
+{{< lipsum 2 >}}
+
+```{r}
+#| echo: false
+#| fig-cap: "Ein Beispielbild"
+# Standard-Streudiagramm
+plot(cars, xlab = "Geschwindigkeit (mph)", ylab = "Anhalteweg (Fuß)",
+     main = "Autos: Geschwindigkeit vs. Anhalteweg", pch = 19, col = "blue")
+
+# Regressionslinie hinzufügen
+abline(lm(dist ~ speed, data = cars), col = "red", lwd = 2)
+```
+
+## Zweiter Schritt
+
+{{< lipsum 2 >}}
+
+![Eine Abbildung](logo.png){width="50%"}
+
+{{< lipsum 6 >}}
+
+Dies ist das Hauptkapitel deiner Seminararbeit [@schmidt2025].
+
+# Diskussion
+
+{{< lipsum 3 >}}
+
+# Fazit
+
+{{< lipsum 2 >}}
+
+# Zeichenzählung {-}
+
+```{=typst}
+// 
+
+Das Dokument enthält #total-characters  Zeichen.
+#pagebreak()
+
+// Danach wird das LVZ eingefügt
+```
+
+

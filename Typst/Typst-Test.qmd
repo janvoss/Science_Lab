@@ -1,0 +1,35 @@
+---
+title: "Dein Dokumententitel"
+subtitle: "Untertitel (optional)"
+author: "Dein Name"
+date: today
+lang: de
+
+format:
+  typst:
+    paper: a4
+    margin:
+      x: 2.5cm
+      y: 2.5cm
+    font: "Linux Libertine"
+    include-in-header:
+      text: |
+        #set text(
+          hyphenate: true,
+          costs: (
+            hyphenation: 10%, // Erhöht die "Strafe" für Silbentrennungen (Standard ist 100%)
+          ),
+        )
+
+---
+
+# Einleitung
+
+Hier steht Text. Und hier eine Gleichung $Y=L^\alpha \times K$.
+
+{{< lipsum 2 >}}
+
+
+# Hauptteil
+
+# Fazit

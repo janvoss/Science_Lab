@@ -1,0 +1,26 @@
+project:
+  type: book
+  output-dir: docs
+  
+book:
+  title: "Testtitel"
+  author: "Jane Doe, \\ John Doe"
+  date: today
+  date-format: "MMMM YYYY"
+ 
+lang: de
+bibliography: references.bib
+
+execute:
+  echo: true # change to false to hide code
+
+
+profile:
+  group: 
+    - [html, pdf]
+
+
+editor: source
+
+
+

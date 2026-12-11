@@ -1,0 +1,61 @@
+---
+# title: "Titel des Dokuments"
+# subtitle: "Optionaler Untertitel"
+# date: today
+lang: de
+#author:
+#  - name: "Max Mustermann"
+#    email: "max.mustermann@beispiel.de"
+#    affiliation: "Hochschule für Wirtschaft und Umwelt Nürtingen-Geislingen"
+
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2.5cm
+      y: 2.5cm
+#    mainfont: "Arial"
+    fontsize: 11pt
+    section-numbering: "1.1.1"
+include-before-body:
+      - text: |
+          #import "@preview/econ-working-paper:0.6.1": *
+          // 1. Seitenumbruch temporär deaktivieren
+          #show pagebreak: none
+
+          #show: paper.with(
+            title: "Your Paper Title with Q",
+            authors: (
+              (name: "Author One", affiliation: "University A", email:       "one@a.edu"),
+              (name: "Author Two", affiliation: "University B"),
+              (name: "Author Three", affiliation: "University A"),
+            ),
+            date: "2026-01-01", // the only correct date format
+            abstract: [Your abstract here.],
+            //keywords: [keyword one, keyword two, keyword three],
+            // jel: [G14, G38],
+            acknowledgments: [We thank ...],
+            //  bibliography: bibliography("refs.bib", title: "References"), 
+            )
+            // 2. Seitenumbruch für den restlichen Text wieder normal aktivieren
+          #show pagebreak: it => it
+            
+          // Basis-Einstellungen für Überschriften
+          #set text(font: "Linux Libertine")
+          #show heading: set block(above: 1.5em, below: 0.8em)
+          #show heading.where(level: 1): set block(above: 2em, below: 1em)
+          #set par(leading: 1.2em, justify: true)
+---
+
+# Einleitung
+
+{{< lipsum 2 >}}
+
+
+# Hauptteil
+
+{{< lipsum 2 >}}
+
+# Fazit
+
+{{< lipsum 2 >}}
